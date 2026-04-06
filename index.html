@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aethera Works and Innovations | Pioneering the Future</title>
+  <meta name="description"
+    content="Aethera Works and Innovations – A next-generation technology startup delivering cutting-edge software solutions, AI-driven products, and digital innovation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ============ CANVAS 3D BG ============ -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ============ PARTICLE OVERLAY ============ -->
+  <div class="particle-overlay" id="particleOverlay"></div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ======================================== -->
+  <!-- NAVBAR -->
+  <!-- ======================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- LOGO (LEFT) -->
+      <div class="nav-logo" id="navLogo">
+        <div class="logo-3d-wrapper">
+          <div class="logo-3d-scene">
+            <div class="logo-3d-cube">
+              <div class="cube-face face-front">A</div>
+              <div class="cube-face face-back">W</div>
+              <div class="cube-face face-left">I</div>
+              <div class="cube-face face-right">N</div>
+              <div class="cube-face face-top">✦</div>
+              <div class="cube-face face-bottom">✦</div>
+            </div>
+          </div>
+          <div class="logo-img-ring">
+            <img src="logo.png" alt="Aethera Logo" class="logo-img" />
+          </div>
+        </div>
+        <div class="logo-text-block">
+          <span class="logo-title">AETHERA</span>
+          <span class="logo-sub">WORKS &amp; INNOVATIONS</span>
+        </div>
+      </div>
+
+      <!-- NAV LINKS -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-text="Home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+        <li><a href="#services" class="nav-link" data-text="Services">Services</a></li>
+        <li><a href="#portfolio" class="nav-link" data-text="Portfolio">Portfolio</a></li>
+        <li><a href="#team" class="nav-link" data-text="Team">Team</a></li>
+        <li><a href="#contact" class="nav-link" data-text="Contact">Contact</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <a href="#contact" class="nav-cta" id="navCta">
+        <span>Get Started</span>
+        <div class="cta-glow"></div>
+      </a>
+
+      <!-- HAMBURGER -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================== -->
+  <!-- HERO SECTION -->
+  <!-- ======================================== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Next Generation Technology
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line">AETHERA</span>
+        <span class="title-line gradient-text">WORKS &amp;</span>
+        <span class="title-line">INNOVATIONS</span>
+      </h1>
+      <p class="hero-desc">
+        Pioneering the future through cutting-edge software, AI-powered products,
+        and digital innovation. We craft technology that transforms industries.
+      </p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary" id="heroExploreBtn">
+          <span>Explore Services</span>
+          <div class="btn-shine"></div>
+        </a>
+        <a href="#contact" class="btn-ghost" id="heroContactBtn">
+          <span>Contact Us</span>
+        </a>
+      </div>
+
+      <!-- FLOATING STAT CARDS -->
+      <div class="stats-row">
+        <div class="stat-card" data-aos>
+          <div class="stat-icon">🚀</div>
+          <div class="stat-num" data-count="120">0</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat-card" data-aos>
+          <div class="stat-icon">⚡</div>
+          <div class="stat-num" data-count="98">0</div>
+          <div class="stat-label">% Client Satisfaction</div>
+        </div>
+        <div class="stat-card" data-aos>
+          <div class="stat-icon">🌐</div>
+          <div class="stat-num" data-count="45">0</div>
+          <div class="stat-label">Countries Reached</div>
+        </div>
+        <div class="stat-card" data-aos>
+          <div class="stat-icon">🧠</div>
+          <div class="stat-num" data-count="30">0</div>
+          <div class="stat-label">Expert Engineers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D HERO VISUAL -->
+    <div class="hero-3d-visual">
+      <div class="floating-sphere">
+        <div class="sphere-inner">
+          <div class="sphere-ring ring1"></div>
+          <div class="sphere-ring ring2"></div>
+          <div class="sphere-ring ring3"></div>
+          <div class="sphere-core"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCROLL INDICATOR -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll to Explore</span>
+    </div>
+  </section>
+
+  <!-- ======================================== -->
+  <!-- ABOUT SECTION -->
+  <!-- ======================================== -->
+  <section class="about" id="about">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">Innovating at the <span class="gradient-text">Speed of Tomorrow</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-3d-card">
+            <div class="card-3d-inner">
+              <img src="logo.png" alt="Aethera" class="about-logo-img" />
+              <div class="card-glow-ring"></div>
+            </div>
+            <div class="floating-badges">
+              <div class="fb fb1">AI / ML</div>
+              <div class="fb fb2">Web3</div>
+              <div class="fb fb3">Cloud</div>
+              <div class="fb fb4">DevOps</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p class="about-lead">
+            Aethera Works and Innovations is a cutting-edge technology startup committed
+            to reshaping the digital landscape through bold ideas and flawless execution.
+          </p>
+          <p class="about-body">
+            Our team of visionary engineers, designers, and strategists collaborate
+            to build scalable, intelligent solutions that bridge the gap between
+            complex technology and real-world business needs.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-icon">🔬</div>
+              <div>
+                <strong>Research-Driven</strong>
+                <p>Every solution backed by deep research and proven methodology.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">💡</div>
+              <div>
+                <strong>Innovation-First</strong>
+                <p>We think beyond convention to deliver breakthrough technology.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🎯</div>
+              <div>
+                <strong>Impact-Focused</strong>
+                <p>Results that matter — measurable, scalable, and lasting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================== -->
+  <!-- SERVICES SECTION -->
+  <!-- ======================================== -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">What We Do</span>
+        <h2 class="section-title">Our <span class="gradient-text">Core Services</span></h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" id="svc1">
+          <div class="svc-icon-3d">
+            <div class="svc-icon-inner">🤖</div>
+          </div>
+          <h3>AI &amp; Machine Learning</h3>
+          <p>Intelligent systems that learn, adapt, and evolve. From NLP to computer vision, we build AI that delivers
+            real business value.</p>
+          <div class="svc-tags"><span>Neural Networks</span><span>NLP</span><span>Vision AI</span></div>
+          <a href="#contact" class="svc-link">Learn More <span>→</span></a>
+          <div class="svc-glow"></div>
+        </div>
+
+        <div class="service-card featured-svc" id="svc2">
+          <div class="svc-badge">Most Popular</div>
+          <div class="svc-icon-3d">
+            <div class="svc-icon-inner">🌐</div>
+          </div>
+          <h3>Full-Stack Web Development</h3>
+          <p>Modern, scalable, pixel-perfect web applications built with the latest frameworks and architected for
+            performance.</p>
+          <div class="svc-tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div>
+          <a href="#contact" class="svc-link">Learn More <span>→</span></a>
+          <div class="svc-glow"></div>
+        </div>
+
+        <div class="service-card" id="svc3">
+          <div class="svc-icon-3d">
+            <div class="svc-icon-inner">☁️</div>
+          </div>
+          <h3>Cloud &amp; DevOps</h3>
+          <p>End-to-end cloud architecture, CI/CD pipelines, and infrastructure automation for maximum uptime and
+            agility.</p>
+          <div class="svc-tags"><span>AWS</span><span>Docker</span><span>Kubernetes</span></div>
+          <a href="#contact" class="svc-link">Learn More <span>→</span></a>
+          <div class="svc-glow"></div>
+        </div>
+
+        <div class="service-card" id="svc4">
+          <div class="svc-icon-3d">
+            <div class="svc-icon-inner">📱</div>
+          </div>
+          <h3>Mobile App Development</h3>
+          <p>Cross-platform mobile experiences with native performance. iOS, Android, and PWA solutions designed for
+            engagement.</p>
+          <div class="svc-tags"><span>React Native</span><span>Flutter</span><span>Swift</span></div>
+          <a href="#contact" class="svc-link">Learn More <span>→</span></a>
+          <div class="svc-glow"></div>
+        </div>
+
+        <div class="service-card" id="svc5">
+          <div class="svc-icon-3d">
+            <div class="svc-icon-inner">🔗</div>
+          </div>
+          <h3>Blockchain &amp; Web3</h3>
+          <p>Decentralized solutions, smart contracts, and DeFi platforms. Building the trustless economy of the future.
+          </p>
+          <div class="svc-tags"><span>Ethereum</span><span>Solidity</span><span>DeFi</span></div>
+          <a href="#contact" class="svc-link">Learn More <span>→</span></a>
+          <div class="svc-glow"></div>
+        </div>
+
+        <div class="service-card" id="svc6">
+          <div class="svc-icon-3d">
+            <div class="svc-icon-inner">📊</div>
+          </div>
+          <h3>Data Analytics &amp; BI</h3>
+          <p>Transform raw data into strategic gold. Real-time dashboards, predictive analytics, and data pipelines at
+            scale.</p>
+          <div class="svc-tags"><span>Power BI</span><span>Spark</span><span>Python</span></div>
+          <a href="#contact" class="svc-link">Learn More <span>→</span></a>
+          <div class="svc-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================== -->
+  <!-- PORTFOLIO SECTION -->
+  <!-- ======================================== -->
+  <section class="portfolio" id="portfolio">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Our Work</span>
+        <h2 class="section-title">Recent <span class="gradient-text">Projects</span></h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-card" id="port1">
+          <div class="port-img">
+            <img src="port1.png" alt="NeuralScope" class="port-thumbnail" />
+          </div>
+          <div class="port-info">
+            <span class="port-tag">Artificial Intelligence</span>
+            <h4>NeuralScope Analytics</h4>
+            <p>Real-time AI-powered business intelligence dashboard with predictive insights.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-card large-card" id="port2">
+          <div class="port-img">
+            <img src="port2.png" alt="OmniShop" class="port-thumbnail" />
+          </div>
+          <div class="port-info">
+            <span class="port-tag">Web Development</span>
+            <h4>OmniShop Enterprise</h4>
+            <p>Scalable multi-vendor marketplace serving 500K+ daily active users.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-card" id="port3">
+          <div class="port-img">
+            <img src="port3.png" alt="ChainVault" class="port-thumbnail" />
+          </div>
+          <div class="port-info">
+            <span class="port-tag">Web3</span>
+            <h4>ChainVault DeFi</h4>
+            <p>Decentralized finance protocol with $50M+ in locked value.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-card" id="port4">
+          <div class="port-img">
+            <div class="port-placeholder p4">
+              <span>📱</span>
+              <em>Mobile App</em>
+            </div>
+          </div>
+          <div class="port-info">
+            <span class="port-tag">Mobile</span>
+            <h4>HealthSync Pro</h4>
+            <p>AI-powered health monitoring app with 200K+ downloads.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================== -->
+  <!-- TEAM SECTION -->
+  <!-- ======================================== -->
+  <section class="team" id="team">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Our People</span>
+        <h2 class="section-title">Meet the <span class="gradient-text">Visionaries</span></h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card" id="tm1">
+          <div class="team-avatar">
+            <div class="avatar-hex">
+              <div class="avatar-inner">A</div>
+            </div>
+          </div>
+          <h4>Arjun Mehta</h4>
+          <span class="team-role">CEO &amp; Co-Founder</span>
+          <p>Visionary leader with 15+ years in tech entrepreneurship and AI strategy.</p>
+          <div class="team-socials">
+            <a href="#" aria-label="linkedin">in</a>
+            <a href="#" aria-label="twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="team-card" id="tm2">
+          <div class="team-avatar">
+            <div class="avatar-hex">
+              <div class="avatar-inner">S</div>
+            </div>
+          </div>
+          <h4>Sneha Rao</h4>
+          <span class="team-role">CTO</span>
+          <p>Full-stack architect with expertise in distributed systems and machine learning.</p>
+          <div class="team-socials">
+            <a href="#" aria-label="linkedin">in</a>
+            <a href="#" aria-label="twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="team-card" id="tm3">
+          <div class="team-avatar">
+            <div class="avatar-hex">
+              <div class="avatar-inner">R</div>
+            </div>
+          </div>
+          <h4>Rajan Kumar</h4>
+          <span class="team-role">Head of Design</span>
+          <p>Creative director blending art and technology to create jaw-dropping experiences.</p>
+          <div class="team-socials">
+            <a href="#" aria-label="linkedin">in</a>
+            <a href="#" aria-label="twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="team-card" id="tm4">
+          <div class="team-avatar">
+            <div class="avatar-hex">
+              <div class="avatar-inner">P</div>
+            </div>
+          </div>
+          <h4>Priya Nair</h4>
+          <span class="team-role">Lead AI Engineer</span>
+          <p>PhD in Computer Science, pioneering next-gen neural network architectures.</p>
+          <div class="team-socials">
+            <a href="#" aria-label="linkedin">in</a>
+            <a href="#" aria-label="twitter">𝕏</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================== -->
+  <!-- CONTACT SECTION -->
+  <!-- ======================================== -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Get in Touch</span>
+        <h2 class="section-title">Let's Build <span class="gradient-text">Together</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- INFO CARDS -->
+        <div class="contact-info">
+          <div class="info-card" id="info-phone">
+            <div class="info-icon">📞</div>
+            <div class="info-content">
+              <span class="info-label">Phone / WhatsApp</span>
+              <a href="https://wa.me/919177886271" class="info-value" target="_blank" rel="noopener">
+                +91 91778 86271
+              </a>
+              <span class="info-hint">Available 9 AM – 6 PM IST</span>
+            </div>
+            <div class="wa-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              WhatsApp
+            </div>
+          </div>
+
+          <div class="info-card" id="info-email">
+            <div class="info-icon">✉️</div>
+            <div class="info-content">
+              <span class="info-label">Email Us</span>
+              <a href="mailto:info@aetheraworks.in" class="info-value">info@aetheraworks.in</a>
+              <a href="mailto:innovations@aetheraworks.in" class="info-value">innovations@aetheraworks.in</a>
+              <span class="info-hint">Response within 24 hours</span>
+            </div>
+          </div>
+
+          <div class="info-card" id="info-company">
+            <div class="info-icon">🏢</div>
+            <div class="info-content">
+              <span class="info-label">Company</span>
+              <span class="info-value company-name-card">AETHERA WORKS AND INNOVATIONS</span>
+              <span class="info-hint">Empowering Digital Futures</span>
+            </div>
+          </div>
+
+          <div class="social-row">
+            <a href="#" class="social-btn" id="social-li" aria-label="LinkedIn">
+              <span>in</span>
+            </a>
+            <a href="#" class="social-btn" id="social-tw" aria-label="Twitter">
+              <span>𝕏</span>
+            </a>
+            <a href="#" class="social-btn" id="social-gh" aria-label="GitHub">
+              <span>⌥</span>
+            </a>
+            <a href="https://wa.me/919177886271" class="social-btn social-wa" id="social-wa" aria-label="WhatsApp"
+              target="_blank" rel="noopener">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form-wrapper">
+          <form class="contact-form" id="contactForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="John" required />
+                <div class="input-border"></div>
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Doe" required />
+                <div class="input-border"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+              <div class="input-border"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" />
+              <div class="input-border"></div>
+            </div>
+
+
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span id="submitText">Send Message</span>
+              <div class="submit-glow"></div>
+            </button>
+
+            <div class="form-success" id="formSuccess">
+              <span>🎉</span>
+              <strong>Message Sent Successfully!</strong>
+              <p>We'll get back to you within 24 hours.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================== -->
+  <!-- FOOTER -->
+  <!-- ======================================== -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Aethera" class="footer-logo" />
+          <div>
+            <div class="footer-name">AETHERA WORKS &amp; INNOVATIONS</div>
+            <div class="footer-tagline">Pioneering the Future of Technology</div>
+          </div>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="#about">About Us</a>
+            <a href="#team">Our Team</a>
+            <a href="#portfolio">Portfolio</a>
+          </div>
+          <div class="footer-col">
+            <h5>Services</h5>
+            <a href="#services">AI &amp; ML</a>
+            <a href="#services">Web Dev</a>
+            <a href="#services">Cloud</a>
+          </div>
+          <div class="footer-col">
+            <h5>Connect</h5>
+            <a href="https://wa.me/919177886271" target="_blank" rel="noopener">📞 +91 91778 86271</a>
+            <a href="mailto:info@aetheraworks.in">✉ info@aetheraworks.in</a>
+            <a href="#contact">💬 Live Chat</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Aethera Works and Innovations. All Rights Reserved.</p>
+        <p>Built with ❤️ for the future.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================== -->
+  <!-- TOAST NOTIFICATION -->
+  <!-- ======================================== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
